@@ -334,25 +334,29 @@ nav a.active,
 }
 
 .profile-contact {
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: minmax(0, 132px) 104px;
   gap: 12px;
   margin: 20px 0 24px;
   grid-column: 1 / -1;
 }
 
 .actions {
-  display: flex;
-  flex-direction: column;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 0;
+  display: grid;
+  grid-template-rows: repeat(2, 1fr);
+  gap: 8px;
 }
 
 .actions a {
-  gap: 7px;
+  justify-content: flex-start;
+  gap: 8px;
+  padding-inline: 18px;
+  border: 1px solid currentColor;
 }
 
+.actions .button-primary {
+  border-color: var(--primary);
+}
 .actions .action-icon {
   display: block;
   width: 18px;
@@ -361,25 +365,27 @@ nav a.active,
 }
 
 .wechat-qr {
-  display: block;
-  grid-column: 1 / -1;
-  width: 112px;
-  max-width: 100%;
-  margin: 0;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  padding-top: 4px;
+  background: white;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
 }
 
 .wechat-icon {
   display: block;
-  margin: 0 auto;
+  width: 22px;
+  height: 19px;
 }
 
 .wechat-qr img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 8px;
+  border-radius: inherit;
 }
-
 .interests h2 {
   font-family: var(--text);
   font-size: 14px;
@@ -719,15 +725,6 @@ footer .text-link {
     margin: 0;
   }
 
-  .actions,
-  .interests {
-    grid-column: 1 / -1;
-  }
-
-  .actions {
-    margin: 0;
-  }
-
   .interests {
     display: none;
   }
@@ -764,10 +761,6 @@ footer .text-link {
 
   .handle {
     margin-bottom: 8px;
-  }
-
-  .actions a {
-    flex: 1;
   }
 
   section {
