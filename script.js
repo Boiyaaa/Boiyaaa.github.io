@@ -1,6 +1,13 @@
 (() => {
   'use strict';
 
+  const wechatCode = document.getElementById('wechat-code');
+  const wechatButton = document.querySelector('[aria-controls="wechat-code"]');
+  wechatButton.addEventListener('click', () => {
+    wechatCode.hidden = !wechatCode.hidden;
+    wechatButton.setAttribute('aria-expanded', String(!wechatCode.hidden));
+  });
+
   const root = document.documentElement;
   const languageButton = document.querySelector('#language');
   const languageMenu = document.querySelector('#language-menu');

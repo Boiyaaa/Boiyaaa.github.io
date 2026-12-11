@@ -336,29 +336,32 @@ nav a.active,
 .actions {
   display: grid;
   grid-column: 1 / -1;
-  width: min(100%, 152px);
+  width: min(100%, 260px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   margin: 20px 0 24px;
 }
 
 .actions :is(.button-primary, .button-secondary) {
   width: 100%;
-  justify-content: flex-start;
-  gap: 8px;
-  padding-inline: 18px;
+  display: grid;
+  grid-template-rows: 18px 18px;
+  justify-content: center;
+  justify-items: center;
+  gap: 4px;
+  padding: 8px 2px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 18px;
 }
 
 .actions .button-primary {
   border: 1px solid var(--primary);
 }
 
-.actions summary {
+.actions button {
+  background: transparent;
   cursor: pointer;
-  list-style: none;
-}
-
-.actions summary::-webkit-details-marker {
-  display: none;
 }
 
 .actions .action-icon {
@@ -367,7 +370,14 @@ nav a.active,
   flex-shrink: 0;
 }
 
+.wechat-qr[hidden] {
+  display: none;
+}
+
 .wechat-qr {
+  grid-column: 1 / -1;
+  justify-self: end;
+  width: min(100%, 152px);
   display: block;
   margin-top: 8px;
 }
