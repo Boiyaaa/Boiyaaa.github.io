@@ -351,6 +351,21 @@ nav a.active,
   flex-shrink: 0;
 }
 
+.wechat-qr {
+  display: block;
+  grid-column: 1 / -1;
+  width: 160px;
+  max-width: 100%;
+  margin: 16px 0 24px;
+}
+
+.wechat-qr img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
 .interests h2 {
   font-family: var(--text);
   font-size: 14px;
@@ -602,28 +617,6 @@ time {
 
 /* Footer: parchment band with contact. */
 
-.wechat-contact {
-  margin-top: 1rem;
-}
-
-.wechat-contact summary {
-  cursor: pointer;
-  width: fit-content;
-}
-
-.wechat-contact a {
-  display: inline-grid;
-  max-width: 100%;
-  gap: .5rem;
-  margin-top: .75rem;
-}
-
-.wechat-contact img {
-  width: 240px;
-  max-width: 100%;
-  height: auto;
-  border-radius: 8px;
-}
 
 footer {
   background: var(--parchment);
