@@ -368,6 +368,11 @@ nav a.active,
   margin: 0;
 }
 
+.wechat-icon {
+  display: block;
+  margin: 0 auto;
+}
+
 .wechat-qr img {
   display: block;
   width: 100%;
