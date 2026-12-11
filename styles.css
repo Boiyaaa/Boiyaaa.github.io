@@ -454,11 +454,6 @@ section > h2 {
   color: var(--ink);
 }
 
-.hero .bio + .bio,
-.hero .supervisors {
-  margin-top: 1em;
-}
-
 /* Highlights: the dark tile carries the emphasis instead of extra chrome. */
 
 .highlights {
