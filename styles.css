@@ -602,6 +602,29 @@ time {
 
 /* Footer: parchment band with contact. */
 
+.wechat-contact {
+  margin-top: 1rem;
+}
+
+.wechat-contact summary {
+  cursor: pointer;
+  width: fit-content;
+}
+
+.wechat-contact a {
+  display: inline-grid;
+  max-width: 100%;
+  gap: .5rem;
+  margin-top: .75rem;
+}
+
+.wechat-contact img {
+  width: 240px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
 footer {
   background: var(--parchment);
   margin-top: 16px;
