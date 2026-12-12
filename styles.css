@@ -138,7 +138,7 @@ button {
   background: var(--paper);
 }
 
-.bar, nav, #language {
+.bar, .brand, nav, #language {
   display: flex;
   align-items: center;
 }
@@ -152,6 +152,7 @@ button {
 
 .brand {
   margin-right: auto;
+  gap: 10px;
   white-space: nowrap;
   font: 2.25rem/1 "Oooh Baby", cursive;
   color: var(--ink);
@@ -159,22 +160,27 @@ button {
   -webkit-text-stroke: .4px;
 }
 
-.brand small {
-  font: 500 .48em/1 var(--serif);
-  color: var(--muted);
-  letter-spacing: .04em;
+.brand .divider {
+  font: 300 1.125rem/1 var(--sans);
+  color: var(--point);
   -webkit-text-stroke: 0;
+}
+
+.brand small {
+  font: 500 1.0625rem/1.2 var(--serif);
+  color: var(--muted);
+  letter-spacing: .01em;
+  -webkit-text-stroke: 0;
+}
+
+.brand small:lang(en) {
+  padding-top: 4px;
 }
 
 .brand:lang(zh) {
   font-family: "Kaiti SC", KaiTi, var(--serif);
   font-size: min(1.7rem, 6.2vw);
   letter-spacing: .04em;
-}
-
-.brand small:lang(en) {
-  font: 1em/1 "Oooh Baby", cursive;
-  letter-spacing: -.035em;
 }
 
 nav {
@@ -184,6 +190,7 @@ nav {
 nav a {
   position: relative;
   padding: 10px 0;
+  white-space: nowrap;
 }
 
 nav a::after {
@@ -745,6 +752,24 @@ footer {
   }
 }
 
+@media (min-width: 901px) and (max-width: 1100px) {
+  .bar, nav {
+    gap: 14px;
+  }
+
+  .bar {
+    font-size: .875rem;
+  }
+
+  .brand {
+    font-size: 1.8rem;
+  }
+
+  .brand small {
+    font-size: .9rem;
+  }
+}
+
 @media (max-width: 1040px) {
   .layout {
     column-gap: 44px;
@@ -889,6 +914,11 @@ footer {
 
   .brand {
     font-size: 1.85rem;
+    gap: 6px;
+  }
+
+  .brand small {
+    font-size: .9rem;
   }
 
   .profile {
@@ -967,6 +997,25 @@ footer {
 
   .legal {
     font-size: .8rem;
+  }
+}
+
+@media (max-width: 450px) {
+  .brand:lang(en) {
+    gap: 7px;
+    font-size: min(1.8rem, 6.7vw);
+  }
+
+  .brand:lang(en) .divider {
+    font-size: 1.6rem;
+  }
+
+  .brand small:lang(en) {
+    max-width: 6em;
+    white-space: normal;
+    font-size: clamp(.76rem, 3.7vw, .92rem);
+    line-height: 1.12;
+    padding-top: 2px;
   }
 }
 
