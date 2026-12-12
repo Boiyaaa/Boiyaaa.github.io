@@ -37,20 +37,18 @@
   --header: 84px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --paper: #1c1c1b;
-    --panel: #252523;
-    --wash: #242320;
-    --ink: #faf5ea;
-    --body: #d6d1c8;
-    --muted: #b4ada2;
-    --accent: #e4ac8a;
-    --point: #cd9170;
-    --border: #423f39;
-    --mist: rgba(0, 0, 0, .16);
-  }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #080f1d;
+  --panel: #111d2f;
+  --wash: #101a2b;
+  --ink: #f6f4ee;
+  --body: #c9d2e0;
+  --muted: #a2b1c7;
+  --accent: #f5c78c;
+  --point: #e1ad71;
+  --border: #2c3b51;
+  --mist: rgba(0, 0, 0, .32);
 }
 
 * {
@@ -138,7 +136,7 @@ button {
   background: var(--paper);
 }
 
-.bar, .brand, nav, #language {
+.bar, .brand, nav, .utilities, #language {
   display: flex;
   align-items: center;
 }
@@ -216,6 +214,39 @@ nav a:is(.active, :hover)::after {
   display: none;
 }
 
+.utilities {
+  gap: 8px;
+}
+
+.utilities::before {
+  content: "";
+  height: 18px;
+  border-left: 1px solid var(--border);
+}
+
+#theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  color: var(--ink);
+  border-radius: 50%;
+}
+
+#theme-toggle:is(:hover, :focus-visible) {
+  background: var(--wash);
+  color: var(--accent);
+}
+
+#theme-toggle .sun {
+  color: var(--accent);
+}
+
+:root:not([data-theme="dark"]) :is(.sun, .skyline-night),
+:root[data-theme="dark"] :is(.moon, .skyline-day) {
+  display: none;
+}
+
 .language {
   position: relative;
 }
@@ -225,13 +256,6 @@ nav a:is(.active, :hover)::after {
   gap: 8px;
   font-size: .875rem;
   white-space: nowrap;
-}
-
-#language::before {
-  content: "";
-  height: 18px;
-  margin-right: 16px;
-  border-left: 1px solid var(--border);
 }
 
 .language-icon {
@@ -277,7 +301,7 @@ nav a:is(.active, :hover)::after {
 /* Let the harbour reflections fade into the paper above the introduction. */
 .harbour {
   --panorama: min(100%, 1500px, 165svh);
-  margin: max(-24px, -1.8vw, -3svh) 0 16px;
+  margin: max(-16px, -1.2vw, -2svh) 0 16px;
 }
 
 .skyline {
@@ -287,15 +311,24 @@ nav a:is(.active, :hover)::after {
   height: auto;
   aspect-ratio: 4 / 1;
   pointer-events: none;
+}
+
+.skyline-day {
   mix-blend-mode: multiply;
   filter: contrast(1.08);
   opacity: .69;
   mask-image: linear-gradient(black 65%, transparent 88%);
 }
 
+.skyline-night {
+  mask-image: linear-gradient(transparent, black 9% 76%, transparent 91%),
+              linear-gradient(to right, transparent, black 6% 94%, transparent);
+  mask-composite: intersect;
+}
+
 .harbour figcaption {
   position: relative;
-  margin-top: calc(var(--panorama) * -.05);
+  margin-top: calc(var(--panorama) * -.025);
   text-align: right;
   font: 500 .875rem/1.5 var(--serif);
   letter-spacing: .035em;
@@ -306,13 +339,6 @@ nav a:is(.active, :hover)::after {
   /* Returning to About on desktop includes the panorama. */
   #about {
     scroll-margin-top: min(25vw, 375px);
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  .skyline {
-    filter: contrast(1.08) invert(1) hue-rotate(180deg);
-    mix-blend-mode: screen;
   }
 }
 
@@ -798,7 +824,7 @@ footer {
   }
 }
 
-@media (min-width: 901px) and (max-width: 1100px) {
+@media (min-width: 901px) and (max-width: 1150px) {
   .bar, nav {
     gap: 14px;
   }
@@ -813,6 +839,22 @@ footer {
 
   .brand small {
     font-size: .9rem;
+  }
+}
+
+@media (max-width: 960px) {
+  .utilities::before {
+    display: none;
+  }
+
+  .utilities {
+    gap: 2px;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 960px), (max-width: 520px) {
+  .language-icon {
+    display: none;
   }
 }
 
@@ -848,10 +890,6 @@ footer {
 
   .brand {
     font-size: 2rem;
-  }
-
-  #language::before {
-    display: none;
   }
 
   #nav-toggle {
@@ -939,6 +977,9 @@ footer {
 
   .skyline {
     aspect-ratio: 3 / 1;
+  }
+
+  .skyline-day {
     opacity: .85;
   }
 
@@ -1043,7 +1084,17 @@ footer {
   }
 }
 
-@media (max-width: 450px) {
+@media (max-width: 520px) {
+  .bar, .utilities {
+    gap: 2px;
+  }
+
+  #language {
+    min-width: 36px;
+    justify-content: center;
+    gap: 4px;
+  }
+
   .brand:lang(en) {
     gap: 7px;
     font-size: min(1.8rem, 6.7vw);
@@ -1062,21 +1113,31 @@ footer {
   }
 }
 
-@media (max-width: 359px) {
-  :root {
-    --gutter: 16px;
+@media (max-width: 374px) {
+  .bar, .utilities {
+    gap: 0;
   }
 
-  .bar {
-    gap: 8px;
+  #theme-toggle {
+    width: 36px;
   }
 
   #language {
-    gap: 4px;
+    min-width: 28px;
+  }
+
+  .language-chevron {
+    display: none;
   }
 
   .brand:lang(en) {
     gap: 4px;
+  }
+}
+
+@media (max-width: 359px) {
+  :root {
+    --gutter: 16px;
   }
 
   .profile {
@@ -1104,6 +1165,11 @@ footer {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation-duration: .38s;
+    animation-timing-function: ease-in-out;
+  }
+
   html {
     scroll-behavior: smooth;
   }

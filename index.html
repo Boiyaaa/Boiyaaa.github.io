@@ -7,8 +7,19 @@
     <meta name="color-scheme" content="light dark">
     <title data-en="Yuanbo Tong | University of Auckland" data-zh="童源波 | 奥克兰大学">Yuanbo Tong | University of Auckland</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css?v=profile-alignment">
-    <script src="script.js?v=harbour" defer></script>
+    <script>
+      // Apply a saved choice before the first paint, even when it differs from the OS.
+      (() => {
+        let theme;
+        try { theme = localStorage.getItem('homepage-theme'); } catch {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    <link rel="stylesheet" href="styles.css?v=harbour-night">
+    <script src="script.js?v=harbour-night" defer></script>
   </head>
   <body id="top">
     <header class="global-nav">
@@ -22,25 +33,41 @@
           <a href="#education" data-en="Education" data-zh="教育">Education</a>
           <a href="#contact" data-en="Contact" data-zh="联系">Contact</a>
         </nav>
-        <div class="language">
-          <button type="button" id="language" aria-expanded="false" aria-controls="language-menu">
-            <svg class="nav-icon language-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20M4 6.5a19 19 0 0 0 16 0M4 17.5a19 19 0 0 1 16 0"/></svg>
-            <span data-en="EN" data-zh="中文">EN</span>
-            <svg class="language-chevron" viewBox="0 0 12 12" width="9" height="9" aria-hidden="true"><path d="M2 4.5 6 8l4-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="utilities">
+          <button type="button" id="theme-toggle" aria-label="Switch to dark mode">
+            <svg class="moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.9 13.4A9 9 0 0 1 10.6 3.1 9 9 0 1 0 20.9 13.4Z"/>
+              <path d="M17.5 3.5v5m-2.5-2.5h5"/>
+            </svg>
+            <svg class="sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4.25"/>
+              <path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/>
+            </svg>
           </button>
-          <ul id="language-menu" class="language-menu" hidden>
-            <li><button type="button" data-language="zh" lang="zh-CN">中文</button></li>
-            <li><button type="button" data-language="en" lang="en">English</button></li>
-          </ul>
+          <div class="language">
+            <button type="button" id="language" aria-expanded="false" aria-controls="language-menu">
+              <svg class="nav-icon language-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20M4 6.5a19 19 0 0 0 16 0M4 17.5a19 19 0 0 1 16 0"/></svg>
+              <span data-en="EN" data-zh="中文">EN</span>
+              <svg class="language-chevron" viewBox="0 0 12 12" width="9" height="9" aria-hidden="true"><path d="M2 4.5 6 8l4-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <ul id="language-menu" class="language-menu" hidden>
+              <li><button type="button" data-language="zh" lang="zh-CN">中文</button></li>
+              <li><button type="button" data-language="en" lang="en">English</button></li>
+            </ul>
+          </div>
         </div>
       </div>
     </header>
 
     <figure class="harbour">
-      <img class="skyline" src="auckland.webp"
+      <img class="skyline skyline-day" src="auckland.webp"
            srcset="auckland.webp 1008w, auckland-wide.webp 2172w"
            sizes="(max-width: 1500px) 100vw, 1500px"
            width="2172" height="724" alt="">
+      <img class="skyline skyline-night" src="auckland-night.webp"
+           srcset="auckland-night.webp 1008w, auckland-night-wide.webp 2170w"
+           sizes="(max-width: 1500px) 100vw, 1500px"
+           width="2170" height="725" alt="">
       <figcaption data-en="Auckland, New Zealand" data-zh="新西兰 · 奥克兰">Auckland, New Zealand</figcaption>
     </figure>
 

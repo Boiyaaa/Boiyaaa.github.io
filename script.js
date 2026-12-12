@@ -18,6 +18,9 @@
   });
 
   const root = document.documentElement;
+  const themeButton = document.querySelector('#theme-toggle');
+  const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+  let followsSystem = !['light', 'dark'].includes(readPreference('theme'));
   const languageButton = document.querySelector('#language');
   const languageMenu = document.querySelector('#language-menu');
   const languageOptions = [...languageMenu.querySelectorAll('[data-language]')];
@@ -44,9 +47,39 @@
     }
   }
 
+  function updateThemeLabel() {
+    const dark = root.dataset.theme === 'dark';
+    const label = language === 'zh'
+      ? (dark ? '切换到日间模式' : '切换到夜间模式')
+      : (dark ? 'Switch to light mode' : 'Switch to dark mode');
+    themeButton.setAttribute('aria-label', label);
+    themeButton.title = label;
+  }
+
+  function setTheme(theme) {
+    root.dataset.theme = theme;
+    updateThemeLabel();
+  }
+
+  systemTheme.addEventListener('change', (event) => {
+    if (followsSystem) setTheme(event.matches ? 'dark' : 'light');
+  });
+
+  themeButton.addEventListener('click', () => {
+    const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    followsSystem = false;
+    savePreference('theme', theme);
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.startViewTransition(() => setTheme(theme));
+    } else {
+      setTheme(theme);
+    }
+  });
+
   function setLanguage(value) {
     language = value === 'zh' ? 'zh' : 'en';
     root.lang = language === 'zh' ? 'zh-CN' : 'en';
+    updateThemeLabel();
 
     translations.forEach((element) => {
       // These translations are trusted, locally authored HTML (em, strong, span).
