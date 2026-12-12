@@ -19,8 +19,9 @@
 
   const root = document.documentElement;
   const themeButton = document.querySelector('#theme-toggle');
-  const systemTheme = matchMedia('(prefers-color-scheme: dark)');
-  let followsSystem = !['light', 'dark'].includes(readPreference('theme'));
+  const themeOptions = document.querySelector('#theme-options');
+  const modes = [...document.querySelectorAll('#theme-menu [data-mode]')];
+  let themeTimer;
   const languageButton = document.querySelector('#language');
   const languageMenu = document.querySelector('#language-menu');
   const languageOptions = [...languageMenu.querySelectorAll('[data-language]')];
@@ -56,25 +57,41 @@
     themeButton.title = label;
   }
 
-  function setTheme(theme) {
-    root.dataset.theme = theme;
-    updateThemeLabel();
+  function refreshTheme(animate = false) {
+    clearTimeout(themeTimer);
+    if (homepageTheme.mode === 'auto' && !document.hidden) {
+      // Check at the next minute boundary, including after a clock or time zone change.
+      themeTimer = setTimeout(() => refreshTheme(true), 60000 - Date.now() % 60000);
+    }
+    const theme = homepageTheme.resolve(homepageTheme.mode);
+    if (root.dataset.theme === theme) return;
+
+    function apply() {
+      root.dataset.theme = theme;
+      updateThemeLabel();
+    }
+    if (animate && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.startViewTransition(apply);
+    } else {
+      apply();
+    }
   }
 
-  systemTheme.addEventListener('change', (event) => {
-    if (followsSystem) setTheme(event.matches ? 'dark' : 'light');
-  });
+  function selectTheme(mode) {
+    homepageTheme.mode = mode;
+    savePreference('theme', mode);
+    refreshTheme(true);
+  }
 
   themeButton.addEventListener('click', () => {
-    const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    followsSystem = false;
-    savePreference('theme', theme);
-    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.startViewTransition(() => setTheme(theme));
-    } else {
-      setTheme(theme);
-    }
+    selectTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
   });
+  homepageTheme.system.addEventListener('change', () => {
+    if (homepageTheme.mode === 'system') refreshTheme(true);
+  });
+  document.addEventListener('visibilitychange', () => refreshTheme());
+  window.addEventListener('pageshow', () => refreshTheme());
+  window.addEventListener('focus', () => refreshTheme());
 
   function setLanguage(value) {
     language = value === 'zh' ? 'zh' : 'en';
@@ -86,44 +103,50 @@
       element.innerHTML = element.dataset[language];
     });
 
-    languageOptions.forEach((option) => {
-      option.setAttribute('aria-current', String(option.dataset.language === language));
-    });
+    const themeLabel = language === 'zh' ? '主题设置' : 'Theme settings';
+    themeOptions.setAttribute('aria-label', themeLabel);
+    themeOptions.title = themeLabel;
     languageButton.setAttribute('aria-label', language === 'en' ? 'Language: English' : '语言：中文');
     navToggle.setAttribute('aria-label', language === 'en' ? 'Menu' : '菜单');
     document.querySelector('nav').setAttribute('aria-label', language === 'en' ? 'Main navigation' : '主导航');
   }
 
-  function setMenuOpen(open) {
-    languageMenu.hidden = !open;
-    languageButton.setAttribute('aria-expanded', String(open));
-  }
+  function initializePicker(button, options, isCurrent, onSelect) {
+    const menu = document.getElementById(button.getAttribute('aria-controls'));
+    const container = button.parentElement;
+    function setOpen(open) {
+      menu.hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
+      if (open) {
+        options.forEach((option) => option.setAttribute('aria-current', String(isCurrent(option))));
+        options.find(isCurrent).focus();
+      }
+    }
 
-  function initializeLanguageMenu() {
-    languageButton.addEventListener('click', () => {
-      const open = languageMenu.hidden;
-      setMenuOpen(open);
-      if (open) languageMenu.querySelector('[aria-current="true"]').focus();
-    });
-
-    languageOptions.forEach((option) => {
+    button.addEventListener('click', () => setOpen(menu.hidden));
+    options.forEach((option) => {
       option.addEventListener('click', () => {
-        setLanguage(option.dataset.language);
-        savePreference('language', language);
-        setMenuOpen(false);
-        languageButton.focus();
-        refreshNavigation();
+        setOpen(false);
+        button.focus();
+        onSelect(option);
       });
     });
 
-    document.addEventListener('click', (event) => {
-      if (!event.target.closest('.language')) setMenuOpen(false);
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !languageMenu.hidden) {
-        setMenuOpen(false);
-        languageButton.focus();
+    function closeOutside(event) {
+      if (!menu.hidden && !container.contains(event.target)) setOpen(false);
+    }
+    document.addEventListener('click', closeOutside);
+    document.addEventListener('focusin', closeOutside);
+    container.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !menu.hidden) {
+        setOpen(false);
+        button.focus();
+      } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (menu.hidden) return setOpen(true);
+        const step = event.key === 'ArrowDown' ? 1 : -1;
+        const index = options.indexOf(document.activeElement);
+        options[(index + step + options.length) % options.length].focus();
       }
     });
   }
@@ -151,7 +174,6 @@
     });
     document.addEventListener('focusin', (event) => {
       if (!event.target.closest('#nav-toggle, nav')) closeNav();
-      if (!event.target.closest('.language')) setMenuOpen(false);
     });
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
@@ -198,6 +220,13 @@
   setLanguage(readPreference('language'));
   document.querySelector('#year').textContent = new Date().getFullYear();
 
-  initializeLanguageMenu();
+  refreshTheme();
+  initializePicker(themeOptions, modes, option => option.dataset.mode === homepageTheme.mode,
+    option => selectTheme(option.dataset.mode));
+  initializePicker(languageButton, languageOptions, option => option.dataset.language === language, option => {
+    setLanguage(option.dataset.language);
+    savePreference('language', language);
+    refreshNavigation();
+  });
   initializeNavigation();
 })();

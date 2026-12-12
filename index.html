@@ -8,18 +8,24 @@
     <title data-en="Yuanbo Tong | University of Auckland" data-zh="童源波 | 奥克兰大学">Yuanbo Tong | University of Auckland</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <script>
-      // Apply a saved choice before the first paint, even when it differs from the OS.
-      (() => {
-        let theme;
-        try { theme = localStorage.getItem('homepage-theme'); } catch {}
-        if (theme !== 'light' && theme !== 'dark') {
-          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      // Share the same local clock rule between first paint and later updates.
+      const homepageTheme = (() => {
+        const system = matchMedia('(prefers-color-scheme: dark)');
+        function resolve(mode) {
+          if (mode === 'light' || mode === 'dark') return mode;
+          if (mode === 'system') return system.matches ? 'dark' : 'light';
+          const hour = new Date().getHours();
+          return hour >= 7 && hour < 19 ? 'light' : 'dark';
         }
-        document.documentElement.dataset.theme = theme;
+        let mode;
+        try { mode = localStorage.getItem('homepage-theme'); } catch {}
+        if (!['light', 'dark', 'system'].includes(mode)) mode = 'auto';
+        document.documentElement.dataset.theme = resolve(mode);
+        return { mode, resolve, system };
       })();
     </script>
-    <link rel="stylesheet" href="styles.css?v=harbour-night">
-    <script src="script.js?v=harbour-night" defer></script>
+    <link rel="stylesheet" href="styles.css?v=local-time">
+    <script src="script.js?v=local-time" defer></script>
   </head>
   <body id="top">
     <header class="global-nav">
@@ -44,13 +50,29 @@
               <path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/>
             </svg>
           </button>
+          <div class="theme-options">
+            <button type="button" id="theme-options" aria-label="Theme settings" aria-expanded="false" aria-controls="theme-menu">
+              <svg class="chevron" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4.5 6 8l4-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <ul id="theme-menu" class="preference-menu" hidden>
+              <li>
+                <button type="button" data-mode="auto">
+                  <span data-en="Auto · Local time" data-zh="自动 · 本地时间">Auto · Local time</span>
+                  <small data-en="Light from 07:00 to 19:00" data-zh="07:00 至 19:00 使用日间模式">Light from 07:00 to 19:00</small>
+                </button>
+              </li>
+              <li><button type="button" data-mode="system" data-en="Follow system" data-zh="跟随系统">Follow system</button></li>
+              <li><button type="button" data-mode="light" data-en="Light" data-zh="日间模式">Light</button></li>
+              <li><button type="button" data-mode="dark" data-en="Dark" data-zh="夜间模式">Dark</button></li>
+            </ul>
+          </div>
           <div class="language">
             <button type="button" id="language" aria-expanded="false" aria-controls="language-menu">
               <svg class="nav-icon language-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20M4 6.5a19 19 0 0 0 16 0M4 17.5a19 19 0 0 1 16 0"/></svg>
               <span data-en="EN" data-zh="中文">EN</span>
-              <svg class="language-chevron" viewBox="0 0 12 12" width="9" height="9" aria-hidden="true"><path d="M2 4.5 6 8l4-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg class="chevron" viewBox="0 0 12 12" width="9" height="9" aria-hidden="true"><path d="M2 4.5 6 8l4-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
-            <ul id="language-menu" class="language-menu" hidden>
+            <ul id="language-menu" class="preference-menu" hidden>
               <li><button type="button" data-language="zh" lang="zh-CN">中文</button></li>
               <li><button type="button" data-language="en" lang="en">English</button></li>
             </ul>
