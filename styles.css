@@ -84,7 +84,7 @@ h1, h2, h3 {
   letter-spacing: -.035em;
 }
 
-:lang(zh) :is(h2, h3) {
+:is(h2, h3):lang(zh) {
   font-weight: 600;
   letter-spacing: .015em;
 }
@@ -125,7 +125,7 @@ button {
   text-decoration-color: currentColor;
 }
 
-.bar, .layout, .legal {
+.bar, .layout, .legal, .harbour figcaption {
   width: min(var(--page), 100% - 2 * var(--gutter));
   margin-inline: auto;
 }
@@ -276,13 +276,14 @@ nav a:is(.active, :hover)::after {
 
 /* Let the harbour reflections fade into the paper above the introduction. */
 .harbour {
-  width: min(100%, 1500px, 165svh);
-  margin: max(-24px, -1.8vw, -3svh) auto 16px;
+  --panorama: min(100%, 1500px, 165svh);
+  margin: max(-24px, -1.8vw, -3svh) 0 16px;
 }
 
 .skyline {
   display: block;
-  width: 100%;
+  width: var(--panorama);
+  margin-inline: auto;
   height: auto;
   aspect-ratio: 4 / 1;
   pointer-events: none;
@@ -294,8 +295,7 @@ nav a:is(.active, :hover)::after {
 
 .harbour figcaption {
   position: relative;
-  width: min(var(--page), 100% - 2 * var(--gutter));
-  margin: -5% auto 0;
+  margin-top: calc(var(--panorama) * -.05);
   text-align: right;
   font: 500 .875rem/1.5 var(--serif);
   letter-spacing: .035em;
@@ -345,7 +345,18 @@ nav a:is(.active, :hover)::after {
   container-type: inline-size;
 }
 
+@media (min-width: 901px) {
+  .identity {
+    text-align: center;
+  }
+
+  .location {
+    justify-content: center;
+  }
+}
+
 .profile h1 {
+  margin-bottom: 5px;
   font-size: clamp(1.4rem, 12.6cqi, 2.5rem);
   letter-spacing: -.035em;
   white-space: nowrap;
@@ -353,7 +364,6 @@ nav a:is(.active, :hover)::after {
 
 .profile h1:lang(zh) {
   letter-spacing: .025em;
-  margin-bottom: 6px;
 }
 
 .profile h1 small {
@@ -370,7 +380,7 @@ nav a:is(.active, :hover)::after {
 
 .role, .school {
   font-size: .97rem;
-  line-height: 1.65;
+  line-height: 1.55;
 }
 
 .role {
@@ -486,13 +496,17 @@ nav a:is(.active, :hover)::after {
 
 /* Introduction and news */
 .intro-heading {
-  padding-top: 6px;
   margin-bottom: 15px;
 }
 
 .intro-heading h2 {
   font-size: clamp(2.625rem, 4.25vw, 3.5rem);
   letter-spacing: -.035em;
+  line-height: 1;
+}
+
+.intro-heading h2:lang(zh) {
+  line-height: 1.2;
 }
 
 .hero > p {
@@ -531,6 +545,7 @@ nav a:is(.active, :hover)::after {
   flex: 1;
   height: 1px;
   background: var(--border);
+  transform: translateY(-.12em);
 }
 
 .highlights ul {
@@ -542,6 +557,7 @@ nav a:is(.active, :hover)::after {
   --spacing: 17px;
   position: relative;
   display: grid;
+  align-items: baseline;
   grid-template-columns: 83px minmax(0, 1fr);
   padding-left: 26px;
   gap: 16px;
@@ -590,6 +606,10 @@ time {
 }
 
 /* Publications and CV */
+.content {
+  container-type: inline-size;
+}
+
 section + section {
   margin-top: 64px;
 }
@@ -598,11 +618,7 @@ section + section {
   font-size: 1.48rem;
   line-height: 1.28;
   letter-spacing: -.02em;
-}
-
-#publications .card {
-  position: relative;
-  padding: 6px 0;
+  text-wrap: balance;
 }
 
 #publications .card + .card {
@@ -663,6 +679,22 @@ section + section {
   gap: 6px 16px;
 }
 
+.authors > *, .card-head time, .stack span {
+  white-space: nowrap;
+}
+
+/* Stack every date in the same position once the longest heading stops fitting. */
+@container (max-width: 41rem) {
+  .card-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .card-head time {
+    order: -1;
+  }
+}
+
 .sub, .timeline .note {
   color: var(--muted);
   margin-top: 5px;
@@ -683,7 +715,23 @@ section + section {
 }
 
 .stack {
-  text-wrap: balance;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.3em;
+  overflow: clip;
+}
+
+/* Keep the separator in the gap so it disappears at a line break. */
+.stack span + span {
+  position: relative;
+}
+
+.stack span + span::before {
+  content: "·";
+  position: absolute;
+  right: 100%;
+  width: 1.3em;
+  text-align: center;
 }
 
 .card ul {
@@ -699,10 +747,8 @@ section + section {
   margin-top: 6px;
 }
 
-.timeline article {
-  display: grid;
-  grid-template-columns: 155px minmax(0, 1fr);
-  gap: 16px;
+.timeline .card-head {
+  margin-bottom: 5px;
 }
 
 .timeline article + article {
@@ -788,16 +834,12 @@ footer {
     gap: 10px;
     padding-left: 19px;
   }
-
-  .timeline article {
-    grid-template-columns: 1fr;
-    gap: 6px;
-  }
 }
 
 @media (max-width: 900px) {
   :root {
     --header: 70px;
+    --page: 700px;
   }
 
   .bar {
@@ -847,7 +889,7 @@ footer {
     align-items: stretch;
     gap: 0;
     border-block: 1px solid var(--border);
-    padding: 10px var(--gutter) 20px;
+    padding: 10px max(var(--gutter), (100% - var(--page)) / 2) 20px;
     box-shadow: 0 16px 20px var(--mist);
     max-height: calc(100dvh - var(--header));
     overflow-y: auto;
@@ -859,7 +901,6 @@ footer {
 
   .layout {
     display: block;
-    max-width: 700px;
     padding-bottom: 60px;
   }
 
@@ -867,7 +908,8 @@ footer {
     display: grid;
     position: static;
     grid-template-columns: 155px 1fr;
-    align-items: center;
+    align-items: start;
+    grid-template-rows: auto 1fr;
     column-gap: 30px;
     margin-bottom: 42px;
   }
@@ -878,7 +920,7 @@ footer {
 
   .portrait {
     grid-row: 1 / 3;
-    aspect-ratio: 1 / 1.17;
+    aspect-ratio: 3 / 4;
   }
 
   .actions {
@@ -901,7 +943,7 @@ footer {
   }
 
   .harbour figcaption {
-    margin-top: -3%;
+    margin-top: calc(var(--panorama) * -.03);
     text-align: center;
   }
 }
@@ -923,6 +965,7 @@ footer {
 
   .profile {
     grid-template-columns: clamp(88px, 26vw, 123px) minmax(0, 1fr);
+    align-items: center;
     gap: 20px 18px;
     margin-bottom: 36px;
   }
@@ -939,7 +982,7 @@ footer {
 
   .role, .school {
     line-height: 1.45;
-    font-size: .875rem;
+    font-size: clamp(.8rem, 7.3cqi, .875rem);
   }
 
   .location {
@@ -1026,6 +1069,14 @@ footer {
 
   .bar {
     gap: 8px;
+  }
+
+  #language {
+    gap: 4px;
+  }
+
+  .brand:lang(en) {
+    gap: 4px;
   }
 
   .profile {
