@@ -249,17 +249,31 @@ nav a:is(.active, :hover)::after {
 }
 
 /* Let the harbour reflections fade into the paper above the introduction. */
+.harbour {
+  width: min(100%, 1500px, 165svh);
+  margin: max(-24px, -1.8vw, -3svh) auto 16px;
+}
+
 .skyline {
   display: block;
-  width: min(100%, 1500px, 165svh);
+  width: 100%;
   height: auto;
   aspect-ratio: 4 / 1;
-  margin: max(-24px, -1.8vw, -3svh) auto clamp(-40px, 20px - 4vw, 0px);
   pointer-events: none;
   mix-blend-mode: multiply;
   filter: contrast(1.08);
   opacity: .69;
   mask-image: linear-gradient(black 65%, transparent 88%);
+}
+
+.harbour figcaption {
+  position: relative;
+  width: min(var(--page), 100% - 2 * var(--gutter));
+  margin: -5% auto 0;
+  text-align: right;
+  font: 500 .875rem/1.5 var(--serif);
+  letter-spacing: .035em;
+  color: var(--accent);
 }
 
 @media (min-width: 901px) {
@@ -806,8 +820,12 @@ footer {
 
   .skyline {
     aspect-ratio: 3 / 1;
-    margin-bottom: 0;
     opacity: .85;
+  }
+
+  .harbour figcaption {
+    margin-top: -3%;
+    text-align: center;
   }
 }
 
