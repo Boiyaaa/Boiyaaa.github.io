@@ -201,7 +201,7 @@ nav a::after {
 }
 
 nav a:is(.active, :hover, :focus-visible),
-.utilities button:is(:hover, [aria-expanded="true"]),
+.utilities :is(button, a):is(:hover, [aria-expanded="true"]),
 .legal a:hover {
   color: var(--accent);
 }
@@ -285,7 +285,8 @@ nav a:is(.active, :hover)::after {
   box-shadow: 0 8px 28px var(--mist);
 }
 
-.preference-menu button {
+.preference-menu :is(button, a) {
+  display: block;
   position: relative;
   width: 100%;
   min-height: 42px;
@@ -294,11 +295,11 @@ nav a:is(.active, :hover)::after {
   text-align: left;
 }
 
-.preference-menu button:hover {
+.preference-menu :is(button, a):hover {
   background: var(--wash);
 }
 
-.preference-menu button[aria-current="true"]::after {
+.preference-menu [aria-current="true"]::after {
   content: "✓";
   position: absolute;
   top: 50%;

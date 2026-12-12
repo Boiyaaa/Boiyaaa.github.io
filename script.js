@@ -28,7 +28,7 @@
   const translations = document.querySelectorAll('[data-en][data-zh]');
   const navToggle = document.querySelector('#nav-toggle');
   const navigationLinks = [...document.querySelectorAll('nav a')];
-  let language = 'en';
+  let language = root.lang === 'zh-CN' ? 'zh' : 'en';
   let refreshNavigation = () => {};
 
   // Storage can be unavailable when opening the page locally or in private mode.
@@ -94,7 +94,20 @@
   window.addEventListener('focus', () => refreshTheme());
 
   function setLanguage(value) {
-    language = value === 'zh' ? 'zh' : 'en';
+    if (value !== language) {
+      // Both localized pages are in the same directory, so anchors and assets stay valid.
+      const target = languageMenu.querySelector(`[data-language="${value}"]`);
+      if (location.protocol !== 'file:' && location.pathname !== target.pathname) {
+        history.replaceState(history.state, '', target.href + location.search + location.hash);
+      }
+      document.head.querySelectorAll('[data-alternate]').forEach((element) => {
+        const attribute = element.tagName === 'LINK' ? 'href' : 'content';
+        const current = element.getAttribute(attribute);
+        element.setAttribute(attribute, element.dataset.alternate);
+        element.dataset.alternate = current;
+      });
+    }
+    language = value;
     root.lang = language === 'zh' ? 'zh-CN' : 'en';
     updateThemeLabel();
 
@@ -111,6 +124,12 @@
     document.querySelector('nav').setAttribute('aria-label', language === 'en' ? 'Main navigation' : '主导航');
   }
 
+  function selectLanguage(value) {
+    setLanguage(value);
+    savePreference('language', language);
+    refreshNavigation();
+  }
+
   function initializePicker(button, options, isCurrent, onSelect) {
     const menu = document.getElementById(button.getAttribute('aria-controls'));
     const container = button.parentElement;
@@ -125,7 +144,11 @@
 
     button.addEventListener('click', () => setOpen(menu.hidden));
     options.forEach((option) => {
-      option.addEventListener('click', () => {
+      option.addEventListener('click', (event) => {
+        if (option.tagName === 'A') {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+        }
         setOpen(false);
         button.focus();
         onSelect(option);
@@ -217,16 +240,19 @@
     update();
   }
 
-  setLanguage(readPreference('language'));
+  setLanguage(language === 'zh' || readPreference('language') === 'zh' ? 'zh' : 'en');
   document.querySelector('#year').textContent = new Date().getFullYear();
 
   refreshTheme();
   initializePicker(themeOptions, modes, option => option.dataset.mode === homepageTheme.mode,
     option => selectTheme(option.dataset.mode));
-  initializePicker(languageButton, languageOptions, option => option.dataset.language === language, option => {
-    setLanguage(option.dataset.language);
-    savePreference('language', language);
-    refreshNavigation();
+  initializePicker(languageButton, languageOptions, option => option.dataset.language === language,
+    option => selectLanguage(option.dataset.language));
+  window.addEventListener('popstate', () => {
+    if (location.protocol === 'file:') return;
+    const zh = languageMenu.querySelector('[data-language="zh"]');
+    const next = location.pathname === zh.pathname ? 'zh' : 'en';
+    if (next !== language) selectLanguage(next);
   });
   initializeNavigation();
 })();

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://boiyaaa.github.io/sitemap.xml

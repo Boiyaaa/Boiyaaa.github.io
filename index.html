@@ -1,12 +1,65 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" prefix="og: https://ogp.me/ns# profile: https://ogp.me/ns/profile#">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Yuanbo Tong — emotion representation in LLMs and behavioral alignment in AIGC. University of Auckland.">
     <meta name="color-scheme" content="light dark">
     <title data-en="Yuanbo Tong | University of Auckland" data-zh="童源波 | 奥克兰大学">Yuanbo Tong | University of Auckland</title>
+    <meta name="description" content="Yuanbo Tong (童源波) is a Ph.D. candidate at the University of Auckland studying emotion representation in LLMs and behavioral alignment in AI-generated content." data-alternate="童源波（Yuanbo Tong）是奥克兰大学计算机科学学院博士候选人，研究大语言模型的情绪表征与 AI 生成内容的行为对齐。主页收录代表论文、研究近况和联系方式。">
+    <meta name="author" content="Yuanbo Tong (童源波)">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://boiyaaa.github.io/" data-alternate="https://boiyaaa.github.io/zh.html">
+    <link rel="alternate" hreflang="en" href="https://boiyaaa.github.io/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://boiyaaa.github.io/zh.html">
+    <link rel="alternate" hreflang="x-default" href="https://boiyaaa.github.io/">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+    <meta property="og:type" content="profile">
+    <meta property="profile:first_name" content="Yuanbo">
+    <meta property="profile:last_name" content="Tong">
+    <meta property="og:url" content="https://boiyaaa.github.io/" data-alternate="https://boiyaaa.github.io/zh.html">
+    <meta property="og:locale" content="en_NZ" data-alternate="zh_CN">
+    <meta property="og:locale:alternate" content="zh_CN" data-alternate="en_NZ">
+    <meta property="og:title" content="Yuanbo Tong (童源波) | University of Auckland" data-alternate="童源波（Yuanbo Tong）| 奥克兰大学">
+    <meta property="og:description" content="Ph.D. candidate in Computer Science. Research on emotion in large language models and behavioral alignment in AI-generated content." data-alternate="奥克兰大学计算机科学博士候选人，研究大语言模型的情绪表征和 AI 生成内容的行为对齐。">
+    <meta property="og:image" content="https://boiyaaa.github.io/social-preview.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Yuanbo Tong (童源波), Ph.D. candidate at the University of Auckland, above an illustration of Auckland Harbour at night." data-alternate="奥克兰港夜景上方写有童源波（Yuanbo Tong）的姓名和奥克兰大学博士候选人身份。">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://boiyaaa.github.io/social-preview.jpg">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://boiyaaa.github.io/#yuanbo-tong",
+          "name": "Yuanbo Tong",
+          "givenName": "Yuanbo",
+          "familyName": "Tong",
+          "alternateName": ["童源波", "Yuanbo (Eason) Tong"],
+          "url": "https://boiyaaa.github.io/",
+          "image": "https://boiyaaa.github.io/photo.jpg",
+          "jobTitle": "Ph.D. Candidate",
+          "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "University of Auckland",
+            "alternateName": "奥克兰大学",
+            "url": "https://www.auckland.ac.nz/"
+          },
+          "knowsAbout": [
+            "Emotion representation in large language models",
+            "Behavioral alignment in AI-generated content"
+          ],
+          "sameAs": [
+            "https://github.com/Boiyaaa",
+            "https://aclanthology.org/people/yuanbo-tong/"
+          ]
+        }
+      }
+    </script>
     <script>
       // Share the same local clock rule between first paint and later updates.
       const homepageTheme = (() => {
@@ -24,8 +77,8 @@
         return { mode, resolve, system };
       })();
     </script>
-    <link rel="stylesheet" href="styles.css?v=local-time">
-    <script src="script.js?v=local-time" defer></script>
+    <link rel="stylesheet" href="styles.css?v=bilingual-seo">
+    <script src="script.js?v=bilingual-seo" defer></script>
   </head>
   <body id="top">
     <header class="global-nav">
@@ -73,8 +126,8 @@
               <svg class="chevron" viewBox="0 0 12 12" width="9" height="9" aria-hidden="true"><path d="M2 4.5 6 8l4-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
             <ul id="language-menu" class="preference-menu" hidden>
-              <li><button type="button" data-language="zh" lang="zh-CN">中文</button></li>
-              <li><button type="button" data-language="en" lang="en">English</button></li>
+              <li><a href="zh.html" data-language="zh" lang="zh-CN" hreflang="zh-Hans">中文</a></li>
+              <li><a href="./" data-language="en" lang="en" hreflang="en">English</a></li>
             </ul>
           </div>
         </div>
@@ -94,8 +147,8 @@
     </figure>
 
     <main class="layout">
-      <aside class="profile">
-        <img class="portrait" src="photo.jpg" alt="Portrait of Yuanbo Tong" width="1280" height="1707" fetchpriority="high">
+      <aside class="profile" id="yuanbo-tong">
+        <img class="portrait" src="photo.jpg" alt="Yuanbo Tong (童源波)" width="1280" height="1707" fetchpriority="high">
         <div class="identity">
           <h1 data-en="Yuanbo Tong <small lang='zh-CN'>童源波</small>" data-zh="童源波 <small lang='en'>Yuanbo Tong</small>">Yuanbo Tong <small lang="zh-CN">童源波</small></h1>
           <p class="role" data-en="Ph.D. Candidate" data-zh="博士候选人">Ph.D. Candidate</p>
