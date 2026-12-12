@@ -1,11 +1,20 @@
 (() => {
   'use strict';
 
+  // A taller sidebar scrolls with the page until its last line is visible.
+  const profile = document.querySelector('.profile');
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(([entry]) => {
+      profile.style.setProperty('--profile-height', `${entry.contentRect.height}px`);
+    }).observe(profile);
+  }
+
   const wechatCode = document.getElementById('wechat-code');
   const wechatButton = document.querySelector('[aria-controls="wechat-code"]');
   wechatButton.addEventListener('click', () => {
     wechatCode.hidden = !wechatCode.hidden;
     wechatButton.setAttribute('aria-expanded', String(!wechatCode.hidden));
+    if (!wechatCode.hidden) wechatCode.scrollIntoView({ block: 'nearest' });
   });
 
   const root = document.documentElement;
@@ -13,6 +22,7 @@
   const languageMenu = document.querySelector('#language-menu');
   const languageOptions = [...languageMenu.querySelectorAll('[data-language]')];
   const translations = document.querySelectorAll('[data-en][data-zh]');
+  const navToggle = document.querySelector('#nav-toggle');
   const navigationLinks = [...document.querySelectorAll('nav a')];
   let language = 'en';
   let refreshNavigation = () => {};
@@ -47,6 +57,7 @@
       option.setAttribute('aria-current', String(option.dataset.language === language));
     });
     languageButton.setAttribute('aria-label', language === 'en' ? 'Language: English' : '语言：中文');
+    navToggle.setAttribute('aria-label', language === 'en' ? 'Menu' : '菜单');
     document.querySelector('nav').setAttribute('aria-label', language === 'en' ? 'Main navigation' : '主导航');
   }
 
@@ -97,6 +108,25 @@
   }
 
   function initializeNavigation() {
+    const closeNav = () => navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.addEventListener('click', () => {
+      navToggle.setAttribute('aria-expanded', String(navToggle.getAttribute('aria-expanded') !== 'true'));
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!navToggle.contains(event.target)) closeNav();
+    });
+    document.addEventListener('focusin', (event) => {
+      if (!event.target.closest('#nav-toggle, nav')) closeNav();
+      if (!event.target.closest('.language')) setMenuOpen(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
+        closeNav();
+        navToggle.focus();
+      }
+    });
+
     const sections = navigationLinks
       .map((link) => document.querySelector(link.hash))
       .filter(Boolean);
@@ -108,10 +138,12 @@
       for (const section of sections) {
         if (section.getBoundingClientRect().top <= marker) activeSection = section;
       }
-      // The contact footer is too short to reach the marker at the page bottom.
+      // Several short sections can share the same final scroll position.
       if (root.scrollHeight > window.innerHeight &&
           window.scrollY + window.innerHeight >= root.scrollHeight - 2) {
-        activeSection = sections[sections.length - 1];
+        const target = sections.find(section => '#' + section.id === location.hash);
+        activeSection = target && target.getBoundingClientRect().top >= 0
+          ? target : sections[sections.length - 1];
       }
       if (activeSection) setActiveSection(activeSection.id);
       pending = false;
@@ -125,6 +157,7 @@
 
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
     window.addEventListener('resize', scheduleUpdate);
+    window.addEventListener('hashchange', scheduleUpdate);
     refreshNavigation = scheduleUpdate;
     update();
   }
