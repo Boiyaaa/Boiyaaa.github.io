@@ -159,6 +159,24 @@ button {
   -webkit-text-stroke: .4px;
 }
 
+.brand small {
+  font: 500 .48em/1 var(--serif);
+  color: var(--muted);
+  letter-spacing: .04em;
+  -webkit-text-stroke: 0;
+}
+
+.brand:lang(zh) {
+  font-family: "Kaiti SC", KaiTi, var(--serif);
+  font-size: min(1.7rem, 6.2vw);
+  letter-spacing: .04em;
+}
+
+.brand small:lang(en) {
+  font: 1em/1 "Oooh Baby", cursive;
+  letter-spacing: -.035em;
+}
+
 nav {
   gap: clamp(18px, 2.4vw, 36px);
 }
@@ -199,6 +217,7 @@ nav a:is(.active, :hover)::after {
   min-height: 44px;
   gap: 8px;
   font-size: .875rem;
+  white-space: nowrap;
 }
 
 #language::before {
@@ -316,11 +335,30 @@ nav a:is(.active, :hover)::after {
 
 .identity {
   margin-top: 27px;
+  container-type: inline-size;
 }
 
 .profile h1 {
-  font-size: clamp(2rem, 3.2vw, 2.5rem);
+  font-size: clamp(1.4rem, 12.6cqi, 2.5rem);
   letter-spacing: -.035em;
+  white-space: nowrap;
+}
+
+.profile h1:lang(zh) {
+  letter-spacing: .025em;
+  margin-bottom: 6px;
+}
+
+.profile h1 small {
+  font-size: .57em;
+  letter-spacing: .04em;
+  color: var(--muted);
+}
+
+.profile h1 small:lang(en) {
+  font-size: .68em;
+  letter-spacing: -.02em;
+  font-weight: 400;
 }
 
 .role, .school {
@@ -751,6 +789,7 @@ footer {
 
   #nav-toggle {
     display: grid;
+    flex-shrink: 0;
     justify-items: center;
     align-content: center;
     gap: 6px;
@@ -865,7 +904,6 @@ footer {
   }
 
   .profile h1 {
-    font-size: clamp(1.6rem, 7.8vw, 2.1rem);
     margin-bottom: 3px;
   }
 
@@ -935,6 +973,10 @@ footer {
 @media (max-width: 359px) {
   :root {
     --gutter: 16px;
+  }
+
+  .bar {
+    gap: 8px;
   }
 
   .profile {
