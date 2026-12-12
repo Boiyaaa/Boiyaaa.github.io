@@ -136,7 +136,6 @@ button {
   top: 0;
   z-index: 10;
   background: var(--paper);
-  border-bottom: 1px solid var(--border);
 }
 
 .bar, nav, #language {
@@ -249,13 +248,41 @@ nav a:is(.active, :hover)::after {
   color: var(--accent);
 }
 
+/* Let the harbour reflections fade into the paper above the introduction. */
+.skyline {
+  display: block;
+  width: min(100%, 1500px, 165svh);
+  height: auto;
+  aspect-ratio: 4 / 1;
+  margin: max(-24px, -1.8vw, -3svh) auto clamp(-40px, 20px - 4vw, 0px);
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  filter: contrast(1.08);
+  opacity: .69;
+  mask-image: linear-gradient(black 65%, transparent 88%);
+}
+
+@media (min-width: 901px) {
+  /* Returning to About on desktop includes the panorama. */
+  #about {
+    scroll-margin-top: min(25vw, 375px);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .skyline {
+    filter: contrast(1.08) invert(1) hue-rotate(180deg);
+    mix-blend-mode: screen;
+  }
+}
+
 /* Profile and contact links */
 .layout {
   display: grid;
   grid-template-columns: clamp(246px, 23vw, 288px) minmax(0, 1fr);
   align-items: start;
   column-gap: clamp(48px, 7.2vw, 104px);
-  padding-block: 62px 88px;
+  padding-bottom: 88px;
 }
 
 .profile {
@@ -400,31 +427,13 @@ nav a:is(.active, :hover)::after {
 
 /* Introduction and news */
 .intro-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: -19px 0 16px;
-  gap: 12px;
+  padding-top: 6px;
+  margin-bottom: 15px;
 }
 
 .intro-heading h2 {
-  margin-top: 14px;
   font-size: clamp(2.625rem, 4.25vw, 3.5rem);
   letter-spacing: -.035em;
-}
-
-.skyline {
-  width: min(47%, 300px);
-  height: auto;
-  mix-blend-mode: multiply;
-  opacity: .85;
-}
-
-@media (prefers-color-scheme: dark) {
-  .skyline {
-    filter: invert(1) hue-rotate(180deg);
-    mix-blend-mode: screen;
-  }
 }
 
 .hero > p {
@@ -654,10 +663,6 @@ footer {
     --header: 72px;
   }
 
-  .layout {
-    padding-top: 48px;
-  }
-
   .portrait {
     max-height: max(224px, 100vh - 472px);
   }
@@ -678,10 +683,6 @@ footer {
 @media (max-width: 1040px) {
   .layout {
     column-gap: 44px;
-  }
-
-  .intro-heading {
-    margin-top: -10px;
   }
 
   .role, .school {
@@ -768,7 +769,7 @@ footer {
   .layout {
     display: block;
     max-width: 700px;
-    padding-block: 36px 60px;
+    padding-bottom: 60px;
   }
 
   .profile {
@@ -803,12 +804,10 @@ footer {
     display: none;
   }
 
-  .intro-heading {
-    margin: 0 0 15px;
-  }
-
   .skyline {
-    width: min(46%, 250px);
+    aspect-ratio: 3 / 1;
+    margin-bottom: 0;
+    opacity: .85;
   }
 }
 
@@ -866,7 +865,6 @@ footer {
 
   .intro-heading h2 {
     font-size: 2.125rem;
-    margin-top: 8px;
   }
 
   section > h2, .highlights h3 {
