@@ -625,7 +625,20 @@ section + section {
 }
 
 .sub {
-  margin-bottom: 14px;
+  margin-bottom: 20px;
+}
+
+#experience h4 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.stack {
+  text-wrap: balance;
 }
 
 .card ul {
